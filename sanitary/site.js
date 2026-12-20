@@ -38,3 +38,12 @@ if (stories) {
   window.addEventListener('resize', update);
   update();
 }
+
+// Keep a shortcut within reach once the first call button has scrolled away.
+const dock = document.querySelector('.dock');
+if (dock && 'IntersectionObserver' in window) {
+  dock.hidden = true;
+  new IntersectionObserver(([entry]) => {
+    dock.hidden = entry.boundingClientRect.bottom > 0;
+  }).observe(document.querySelector('.copy, .split > div'));
+}
