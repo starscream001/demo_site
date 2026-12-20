@@ -4,6 +4,7 @@
 <title>Дезинфекция и дезинсекция в Санкт-Петербурге и Ленобласти — Чистый знак</title>
 <meta name="description" content="Обработка квартир, домов и коммерческих помещений в Санкт-Петербурге и Ленинградской области. Уничтожение насекомых от 3 000 ₽. Уточните стоимость по телефону.">
 <meta name="robots" content="noindex,follow">
+<link rel="preload" href="sanitary/cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="sanitary/logo.svg"><link rel="stylesheet" href="sanitary/site.css">
 <script type="application/ld+json">@schema</script>
 <script defer src="sanitary/site.js"></script></head>
@@ -43,7 +44,7 @@
 </svg>
 </button>
 </div></header>
-<main><div class="hero"><img src="sanitary/hero.webp" fetchpriority="high" alt="Специалист с генератором холодного тумана в квартире">
+<main><div class="hero"><picture><source media="(max-width:760px)" srcset="sanitary/home-mobile.webp"><img src="sanitary/hero.webp" fetchpriority="high" alt="Специалист с генератором холодного тумана в квартире"></picture>
 <div class="wrap copy"><div class="geo"><svg aria-hidden="true" 
   class="lucide lucide-map-pin"
   xmlns="http://www.w3.org/2000/svg"
@@ -61,7 +62,7 @@
 </svg>
 Санкт-Петербург и Ленобласть</div>
 <h1>Дезинфекция<br><em>и дезинсекция</em></h1>
-<p>Уничтожаем насекомых и грызунов, удаляем плесень и запахи в квартирах, домах и на предприятиях.</p>
+<p>Вернём спокойствие домой и поможем спланировать обработку на работе. Устраняем насекомых, грызунов, плесень и запахи.</p>
 <div class="actions"><a class="btn" href="tel:+78129201360"><svg aria-hidden="true" 
   class="lucide lucide-phone"
   xmlns="http://www.w3.org/2000/svg"
@@ -144,13 +145,15 @@
   <path d="M6 12h.01M18 12h.01" />
 </svg>
 <div>Цена заранее<small>Согласуем до работ</small></div></div></div>
+<section class="wrap guide"><div><h2>С чего начать?</h2><p>Выберите знакомую ситуацию или опишите её специалисту своими словами.</p></div>
+<div><a href="klopy.html">Нашли следы на матрасе<span>↗</span></a><a href="dezinsekciya.html">Не узнаёте насекомое<span>↗</span></a><a href="posle-potopa.html">Затопили соседи<span>↗</span></a><a href="biznes.html">Нужен договор для бизнеса<span>↗</span></a></div></section>
 @catalog
 <section class="wrap estimate" id="price"><div><h2>Сколько стоит обработка?</h2><p>Узнайте примерную цену без номера телефона. Согласуем итоговую сумму до начала работ с учётом адреса и состояния объекта.</p>
 <label>Выберите услугу<select id="service">@options</select></label>
 <label>Помещение<select id="place"><option>1-комнатная квартира до 35 м²</option><option>2-комнатная квартира до 50 м²</option><option>3-комнатная квартира до 75 м²</option><option>Дом, офис или склад</option><option>По площади в м²</option></select></label>
 <label id="meters" hidden>Площадь, м² (от 5 до 2 000)<input id="area" type="number" min="5" max="2000" required value="80" inputmode="numeric"></label></div>
 <div class="total"><b>Ориентировочная стоимость</b><output aria-live="polite"></output><p id="basis"></p><a class="btn" href="tel:+78129201360">Уточнить цену по телефону</a><small>8 (812) 920-13-60 · Без выходных</small></div></section>
-<section class="wrap"><h2>Что важно знать до выезда</h2><div class="care"><article><svg aria-hidden="true" 
+<section class="wrap"><h2>Что согласуем до выезда</h2><div class="care"><article><svg aria-hidden="true" 
   class="lucide lucide-paw-print"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -217,7 +220,7 @@
   <path d="M8 11h.01" />
   <path d="M8 16h.01" />
 </svg>
-<div><h3>Средства и документы</h3><p>Уточните у мастера название средства и попросите инструкцию. Для организаций заранее согласуем комплект документов.</p></div></article><article><svg aria-hidden="true" 
+<div><h3>Средства и документы</h3><p>Обсудим выбор средства, его назначение и инструкцию. Для организации уточним, какие документы нужны по каждому адресу.</p></div></article><article><svg aria-hidden="true" 
   class="lucide lucide-house"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -247,16 +250,13 @@
   <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
   <path d="m9 12 2 2 4-4" />
 </svg>
-<div><h3>Если проблема вернётся</h3><p>Сохраните договор и дату визита. Позвоните нам, чтобы обсудить контрольный осмотр и условия повторного выезда.</p></div></article></div></section>
+<div><h3>Если проблема вернётся</h3><p>До заказа уточним, что покрывает гарантия и в каких случаях возможен повторный визит. Сохраните договор и дату работ.</p></div></article></div></section>
 <section class="wrap" id="steps"><h2>Этапы работы</h2><div class="grid">
 <div><em>01</em><h3>Консультация</h3><p>Расскажите, что случилось, где находится объект и какова его площадь.</p></div>
 <div><em>02</em><h3>Подготовка</h3><p>Согласуем цену и время выезда. Объясним, как подготовить помещение.</p></div>
 <div><em>03</em><h3>Работы на объекте</h3><p>Осмотрим объект, оформим договор и выполним согласованные работы.</p></div>
 <div><em>04</em><h3>Контроль</h3><p>Проверим результат, выдадим документы и рекомендации по профилактике.</p></div></div></section>
-<section class="wrap examples"><h2>Отзывы клиентов</h2><p class="note">Демонстрационный блок. Все три отзыва вымышлены.</p><div class="catalog">
-<article><b>Анна · квартира</b><p>«Дома две кошки. Ещё до приезда мастера я знала, на сколько их отвезти к сестре и когда смогу забрать обратно».</p><small>Пример отзыва</small></article>
-<article><b>Олег · кафе</b><p>«Мы отправили план кухни и расписание смен. На звонке сразу договорились, в каком порядке открывать помещения для осмотра».</p><small>Пример отзыва</small></article>
-<article><b>Марина · загородный дом</b><p>«После протечки не понимала, с чего начать. Мне объяснили, что войдёт в обработку, а что нужно отдельно обсудить со строителями».</p><small>Пример отзыва</small></article></div></section>
+<section class="wrap examples" id="reviews"><div class="reviewHead"><h2>Отзывы клиентов</h2><div><button type="button" aria-label="Предыдущий отзыв">←</button><button type="button" aria-label="Следующий отзыв">→</button></div></div><p class="note">Демонстрационные примеры. Все истории вымышлены.</p><div class="stories" tabindex="0" aria-label="Примеры отзывов"><article><div class="person"><i aria-hidden="true">А</i><div><b>Анна</b><small>Обработка квартиры</small></div></div><p>«У нас две кошки, и больше всего я переживала, куда их деть. На звонке обсудили, когда отвезти их к сестре и как понять, что уже можно возвращаться. Получилось всё спланировать заранее.»</p><small>Вымышленный пример</small></article><article><div class="person"><i aria-hidden="true">О</i><div><b>Олег</b><small>Обслуживание кафе</small></div></div><p>«На кухне у нас две смены. Отправили план, вместе прошлись по помещениям и выбрали время для осмотра. Я заранее знал, кто из сотрудников понадобится на месте.»</p><small>Вымышленный пример</small></article><article><div class="person"><i aria-hidden="true">М</i><div><b>Марина</b><small>После затопления</small></div></div><p>«После протечки я не понимала, кому звонить первым. Мне объяснили, что нужно обсудить со строителями и что войдёт в обработку. Стало гораздо проще разобраться со сметой.»</p><small>Вымышленный пример</small></article><article><div class="person"><i aria-hidden="true">И</i><div><b>Ирина</b><small>Удаление запахов</small></div></div><p>«После переезда в квартире остался запах табака. Мастер расспросил, в какой комнате он сильнее, что уже мыли и какие вещи оставили прежние жильцы. Отдельно обсудили шторы и диван.»</p><small>Вымышленный пример</small></article></div></section>
 <section class="wrap" id="faq"><h2>Частые вопросы</h2>@extra
 <details><summary>От чего зависит окончательная цена?</summary>На неё влияют площадь, число отдельных зон, доступ к ним, объём работ и адрес выезда. Для точной оценки назовите эти данные по телефону.</details>
 <details><summary>Как понять, что обработка помогла?</summary>До выезда обсудим, какой результат вы ожидаете. После работ мастер объяснит, за чем наблюдать и когда связаться с ним для контроля.</details>

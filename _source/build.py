@@ -25,9 +25,11 @@ items=[
 ('posle-potopa','Обработка после затопления',4,1,'h','Оценим последствия протечки и объём дезинфекции пострадавших комнат.','Уточним дату аварии, какие комнаты были залиты и устранена ли протечка. Разделим задачи по дезинфекции и обработке от грибка. Осушение и восстановление отделки обсудите отдельно с профильными мастерами.','Что включено в ориентировочную цену?','В калькуляторе указан ориентир для дезинфекции. Удаление плесени, уборка и ремонт в него не входят.'),
 ('biznes','Обслуживание организаций',8,7,'b','Обсудим разовый выезд или график профилактики для кафе, офисов и складов.','Перечислите адреса, назначение помещений и ограничения по времени. Определим, где достаточно осмотра, а где нужна обработка. Согласуем ответственных лиц, перечень документов и порядок контроля для каждого адреса.','Как рассчитывается регулярное обслуживание?','В расчёте показан ориентир за первичный аудит. Стоимость договора зависит от количества объектов, видов работ и периодичности выездов.')]
 def rub(v):return f'{v:,}'.replace(',',' ')
-def card(i):
+messages=json.loads(Path('_source/messages.json').read_text())
+def card(i,short=False):
  slug,name,img,r,a,d,*_=items[i]
- return f'<a class="tile" data-for="{a}" href="{slug}.html"><img loading="lazy" src="sanitary/p{img}.webp" alt=""><h3>{name}</h3><p>{d}</p><strong>{"Аудит " if i==11 else ""}от {rub(rates[r][1])} ₽ <span>↗</span></strong></a>'
+ if short:return f'<a class="related" href="{slug}.html">{name}<span>↗</span></a>'
+ return f'<a class="tile" data-for="{a}" href="{slug}.html"><img loading="lazy" src="sanitary/p{i}.webp" alt=""><h3>{name}</h3><p>{d}</p><strong>{"Аудит " if i==11 else ""}от {rub(rates[r][1])} ₽ <span>↗</span></strong></a>'
 def faq(q,a):return f'<details><summary>{q}</summary>{a}</details>'
 def build(i):
  home=i is None
@@ -38,20 +40,41 @@ def build(i):
  if home:
   block='<section class="wrap" id="services"><h2>Что нужно сделать?</h2><div class="tabs">'+''.join(f'<button type="button" data-filter="{key}" aria-pressed="{str(not key).lower()}">{label}</button>' for key,label in [("","Все услуги"),("h","Для дома"),("b","Для бизнеса")])+'</div><div class="catalog">'+''.join(map(card,range(len(items))))+'</div></section>'
  else:
-  block=f'<section class="wrap detail"><div><a href="index.html#services">← Все услуги</a><h2>Что входит в работу</h2><p>{scope}</p></div><img src="sanitary/p{img}.webp" alt="{name}" loading="lazy"></section>'
+  concern,intro,cta,alt,points,question,answer=messages[i]
+  checks=''.join(f'<label><input type="checkbox">{point}</label>' for point in points.split('|'))
+  block=f'<section class="wrap detail"><div><a href="index.html#services">← Все услуги</a><h2>{question}</h2><p>{answer}</p><h3>Как пройдёт работа</h3><p>{scope}</p></div><aside><h3>Что вспомнить перед звонком</h3><p>Отметьте то, что уже знаете. Остальное уточним вместе.</p>{checks}<a href="tel:+78129201360">{cta} →</a></aside></section>'
+ if i==5:
+  sources=[("Табачный дым","Расскажите, как долго курили в помещении и осталась ли мягкая мебель."),("Домашние животные","Уточните, откуда идёт запах — с пола, ковра или обивки."),("Сырость","Сообщите, была ли протечка и видны ли пятна на стенах."),("После арендаторов","Перечислите комнаты и вещи, которые остались в квартире."),("Кухня и холодильник","Уточните, связан ли запах с техникой или остаётся во всей кухне."),("Источник неизвестен","Опишите, где и в какое время запах становится сильнее.")]
+  block+='<section class="wrap"><h2>Какой запах вас беспокоит?</h2><div class="sources">'+''.join(f'<details><summary>{k}</summary>{v}<a href="#price">Оценить стоимость →</a></details>' for k,v in sources)+'</div></section>'
  page=base.replace('@catalog',block).replace('@options',options).replace('@extra','' if home else faq(q,ans))
  if not home:
   page=re.sub('<section class="wrap examples">.*?</section>','',page,flags=re.S)
   page=re.sub('<details><summary>Какая услуга.*?</details>','',page)
   page=re.sub('<title>.*?</title>',f'<title>{name} в Санкт-Петербурге и Ленобласти | Чистый знак</title>',page)
   page=re.sub('<meta name="description".*?>',f'<meta name="description" content="{name} в Санкт-Петербурге. {d} {ans}">',page)
-  page=re.sub(r'<h1>.*?</h1>\s*<p>.*?</p>',f'<h1 class="sub">{name}</h1><p>{d}</p><b class="start">{"Аудит " if i==11 else ""}от {rub(rates[r][1])} ₽</b>',page)
+  price=f'{"Аудит " if i==11 else ""}от {rub(rates[r][1])} ₽'
+  first,_,rest=name.partition(" ")
+  headline=first+(f' <em>{rest}</em>' if rest else '')
+  hero=f"""<div class="focus"><div class="wrap split"><div><div class="location">Санкт-Петербург и Ленобласть</div>
+<h1>{headline}</h1><h2>{concern}</h2><p>{intro}</p>
+<div class="actions"><a class="btn" href="tel:+78129201360">{cta}</a><a class="btn light" href="#price">Рассчитать цену</a></div></div>
+<figure><img fetchpriority="high" src="sanitary/{slug}.webp" alt="{alt}" width="756" height="500"><a href="#price">{price}<small>Уточнить расчёт ↗</small></a></figure></div></div>"""
+  page=page[:page.index('<div class="hero">')]+hero+page[page.index('<div class="wrap trust">'):]
+  page=page.replace('Обсудим вашу задачу?',cta).replace('Сколько стоит обработка?','Оцените стоимость работ')
+  page=page.replace('Уточнить цену по телефону',cta)
   page=page.replace('href="#services"','href="index.html#services"').replace('href="#top"','href="index.html"')
   related=sorted([j for j in range(len(items)) if j!=i],key=lambda j:(items[j][3]!=r,not set(items[j][4])&set(a),abs(j-i)))[:3]
-  page=page.replace('</main>','<section class="wrap"><h2>Другие услуги</h2><div class="catalog">'+''.join(map(card,related))+'</div></section></main>')
+  page=page.replace('</main>','<section class="wrap"><h2>Другие услуги</h2><div class="catalog">'+''.join(card(j,True) for j in related)+'</div></section></main>')
  schema={'@context':'https://schema.org','@type':'LocalBusiness','name':'Чистый знак','telephone':'+78129201360','areaServed':['Санкт-Петербург','Ленинградская область']}
  if not home:schema={'@context':'https://schema.org','@type':'Service','name':name,'description':d,'provider':schema,'areaServed':schema['areaServed']}
- page=page.replace('@schema',json.dumps(schema,ensure_ascii=False))
- Path(('index' if home else slug)+'.html').write_text(page)
+ page=page.replace('Сколько стоит обработка?', 'Сколько стоят работы?')
+ page=page.replace('@schema' ,json.dumps(schema,ensure_ascii=False))
+ 
+ title=re.search('<title>(.*?)</title>',page)[1]
+ desc=re.search('name="description" content="(.*?)"',page)[1]
+ meta=f'<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
+ page=page.replace('</head>',meta+'</head>')
+ page=re.sub(r'\n +','\n',page)
+ Path(('index'  if home else slug)+'.html').write_text(page)
 build(None)
 for i in range(len(items)):build(i)

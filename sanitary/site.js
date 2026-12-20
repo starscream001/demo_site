@@ -58,3 +58,21 @@ service.onchange = chooseObject;
 place.onchange = area.oninput = estimate;
 window.addEventListener('pageshow', chooseObject);
 chooseObject();
+
+const stories = document.querySelector('.stories');
+if (stories) {
+  const [prev,next] = document.querySelectorAll('.reviewHead button');
+  function update() {
+    prev.disabled = stories.scrollLeft < 2;
+    next.disabled = stories.scrollLeft + stories.clientWidth >= stories.scrollWidth - 2;
+  }
+  function slide(direction) {
+    stories.scrollBy({left: direction * (stories.children[0].offsetWidth + 18),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  }
+  prev.onclick = () => slide(-1);
+  next.onclick = () => slide(1);
+  stories.addEventListener('scroll', update);
+  window.addEventListener('resize', update);
+  update();
+}
