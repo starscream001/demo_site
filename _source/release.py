@@ -16,14 +16,15 @@ for slug in ['index']+[item[0] for item in context['items']]:
  filename=slug+'.html'
  html=Path(filename).read_text()
  html=re.sub('<section class="wrap examples".*?</section>','',html,flags=re.S)
+ html=html.replace('https://qasite.ru/', (url+'/') if url else '')
  if not demo:html=html.replace('noindex,follow','index,follow,max-image-preview:large')
  if url:
   link=url+'/'+('' if slug=='index' else filename)
   photo=url+'/sanitary/'+('hero' if slug=='index' else slug)+'.webp'
   links.append(link)
-  html=html.replace('</head>',f'<link rel="canonical" href="{link}"><meta property="og:url" content="{link}"><meta property="og:image" content="{photo}"></head>')
+  html=html.replace('</head>',f'<link rel="canonical" href="{link}"><meta property="og:url" content="{link}"></head>')
  (out/filename).write_text(html)
-shutil.copytree('sanitary',out/'sanitary',dirs_exist_ok=True)
+shutil.copytree('sanitary',out/'sanitary',dirs_exist_ok=True,ignore=shutil.ignore_patterns("review*.webp"))
 robots='User-agent: *\nAllow: /\n'
 sitemap=out/'sitemap.xml'
 if url and not demo:
